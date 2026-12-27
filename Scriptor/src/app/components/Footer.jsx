@@ -52,11 +52,13 @@ export default function Footer() {
             <ul className={`space-y-1 ${baseTextStyle} mb-4`}>
             </ul>
 
-            <Link href="/testimonios/ejemplos" className={`block mb-2 transition-colors duration-300 ${hoverClass}`}>
+            <Link href="/testimonios" className={`block mb-2 transition-colors duration-300 ${hoverClass}`}>
               <h3 className={`font-bold ${baseTextStyle}`}>Ejemplos</h3>
             </Link>
             <ul className={`space-y-1 ${baseTextStyle}`}>
               <li><Link href="/testimonios/ejemplos" className={`transition-colors duration-300 ${hoverClass}`}>Ejemplos de redacción de currículum</Link></li>
+              <li><Link href="/testimonios/casos" className={`transition-colors duration-300 ${hoverClass}`}>Casos de ejemplo</Link></li>
+              <li><Link href="/testimonios/testimonios" className={`transition-colors duration-300 ${hoverClass}`}>Opiniones</Link></li>
             </ul>
           </div>
 
@@ -66,6 +68,7 @@ export default function Footer() {
             </Link>
             <ul className={`space-y-1 ${baseTextStyle}`}>
               <li><Link href="/productos/plantillas" className={`transition-colors duration-300 ${hoverClass}`}>Plantillas de currículum</Link></li>
+              <li><Link href="/productos/kit" className={`transition-colors duration-300 ${hoverClass}`}>Kit de LinkedIn</Link></li>
             </ul>
           </div>
 
@@ -74,7 +77,9 @@ export default function Footer() {
               <h3 className={`font-bold ${baseTextStyle}`}>Recursos</h3>
             </Link>
             <ul className={`space-y-1 ${baseTextStyle}`}>
+              <li><Link href="/recursos/blog" className={`transition-colors duration-300 ${hoverClass}`}>Blog</Link></li>
               <li><Link href="/recursos/faq" className={`transition-colors duration-300 ${hoverClass}`}>Preguntas frecuentes (FAQ)</Link></li>
+              <li><Link href="/recursos/empleo" className={`transition-colors duration-300 ${hoverClass}`}>Recursos para buscar empleo</Link></li>
             </ul>
           </div>
         </div>

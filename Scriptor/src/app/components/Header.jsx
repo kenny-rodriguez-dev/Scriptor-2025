@@ -100,6 +100,9 @@ function MobileMenuItem({
     if (link) {
       closeMobileMenu();
       router.push(link);
+    } else {
+      // Si no tiene página propia, abro sus opciones
+      toggleMobileSubmenu(menuKey);
     }
   };
 
@@ -266,14 +269,19 @@ export default function Header() {
       label: "Ejemplos de redacción de currículum",
       href: "/testimonios/ejemplos",
     },
+    { label: "Casos de ejemplo", href: "/testimonios/casos" },
+    { label: "Opiniones", href: "/testimonios/testimonios" },
   ];
 
   const productosSubmenu = [
     { label: "Plantillas de currículum", href: "/productos/plantillas" },
+    { label: "Kit de LinkedIn", href: "/productos/kit" },
   ];
 
   const recursosSubmenu = [
+    { label: "Blog", href: "/recursos/blog" },
     { label: "Preguntas frecuentes (FAQ)", href: "/recursos/faq" },
+    { label: "Recursos para buscar empleo", href: "/recursos/empleo" },
   ];
 
   const handleHamburgerClick = () => {
@@ -399,7 +407,7 @@ export default function Header() {
           >
             <div className="flex items-center cursor-pointer">
               <Link
-                href="/testimonios/ejemplos"
+                href="/testimonios"
                 onClick={() => setActiveLink("testimonios")}
                 className={`${mainLinkClass} ${activeLink === "testimonios" ? "text-purple-700" : ""
                   }`}
@@ -555,7 +563,7 @@ export default function Header() {
 
           <MobileMenuItem
             label="Ejemplos"
-            link="/testimonios/ejemplos"
+            link="/testimonios"
             menuKey="testimonios"
             items={testimoniosSubmenu}
             activeLink={activeLink}

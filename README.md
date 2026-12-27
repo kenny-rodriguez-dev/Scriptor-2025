@@ -8,7 +8,9 @@ Sitio web para Scriptor, un servicio que ayuda a escribir currículums, cartas d
 
 ## Qué tiene
 
-- Páginas de inicio, servicios, precios, plantillas, ejemplos y preguntas frecuentes
+- Páginas de inicio, servicios, precios, plantillas, kit de LinkedIn, ejemplos y preguntas frecuentes
+- Blog con buscador, categorías y una página para cada artículo
+- Listas para marcar y textos para copiar
 - Menú para computadora y celular
 - Tema claro y oscuro
 - Carruseles que se pueden arrastrar con el mouse o con el dedo
