@@ -7,12 +7,14 @@ export function generateStaticParams() {
   return articulos.map((a) => ({ slug: a.slug }));
 }
 
+// Título de la pestaña del navegador
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const articulo = articulos.find((a) => a.slug === slug);
   return articulo ? { title: `${articulo.titulo} | Scriptor`, description: articulo.resumen } : {};
 }
 
+// Busca el artículo por su dirección
 export default async function ArticuloPage({ params }) {
   const { slug } = await params;
   const articulo = articulos.find((a) => a.slug === slug);

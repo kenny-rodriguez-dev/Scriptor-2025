@@ -27,6 +27,7 @@ function TestimonialCarousel({ testimonials }) {
   }, [testimonials.length]);
 
   useEffect(() => {
+    // Mide el ancho para saber cuánto mover el carrusel
     const measureWidth = () => {
       if (containerRef.current) {
         const width = containerRef.current.offsetWidth;
@@ -54,6 +55,7 @@ function TestimonialCarousel({ testimonials }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Lo mueve solo cada cierto tiempo
   const startAutoPlay = () => {
     stopAutoPlay();
     autoPlayRef.current = setInterval(() => {
@@ -83,6 +85,7 @@ function TestimonialCarousel({ testimonials }) {
     setCurrentIndex((prev) => prev + 1);
   };
 
+  // Al llegar al final regresa al centro, sin que se note
   const handleTransitionEnd = () => {
     let newIndex = currentIndex;
     if (currentIndex < testimonials.length) {
@@ -98,6 +101,7 @@ function TestimonialCarousel({ testimonials }) {
     }
   };
 
+   // Arrastrar con el mouse
    const handleMouseDown = (e) => {
      if (e.button !== 0) return;
      setIsDragging(true);
@@ -129,6 +133,7 @@ function TestimonialCarousel({ testimonials }) {
       if (containerRef.current) containerRef.current.style.cursor = 'grab';
    };
 
+   // Arrastrar con el dedo
    const handleTouchStart = (e) => {
      setIsDragging(true);
      setStartX(e.touches[0].clientX);
@@ -149,6 +154,7 @@ function TestimonialCarousel({ testimonials }) {
      if (containerRef.current) containerRef.current.style.cursor = 'grab';
    };
 
+   // Al soltar decide si pasa a la siguiente o se queda
    const finishDrag = () => {
      if (Math.abs(offsetX) > 5) {
          const threshold = cardWidth / 4;
@@ -430,6 +436,7 @@ export default function PreciosPage() {
   const buttonHoverBg = "hover:bg-purple-500";
   const buttonHoverText = "hover:text-white";
 
+  // Cambia de pestaña
   const handleTabChange = (tabKey) => {
     setShowCards(false);
     setActiveTab(tabKey);
@@ -609,6 +616,7 @@ export default function PreciosPage() {
       ? "grid-cols-1 md:grid-cols-3 justify-items-center"
       : "grid-cols-1 md:grid-cols-2 lg:grid-cols-4";
 
+  // Tarjetas de los planes
   const renderPricingCards = () => (
     <>
       <div className="mb-10 text-center flex flex-col items-center space-y-4">
@@ -774,6 +782,7 @@ export default function PreciosPage() {
   const alternateBackgroundLight = "bg-gray-100";
   const alternateBackgroundDark = "bg-gray-900";
 
+  // Alterna el fondo de las secciones
   const getSectionStyles = (index) => {
     const isEven = index % 2 === 0;
     const baseBg = darkMode

@@ -85,6 +85,7 @@ const AccordionGroup = ({ items, darkMode }) => {
 export default function PlantillasCurriculumPage() {
   const { darkMode } = useTheme();
 
+  // Alterna el fondo de las secciones
   const getSectionStyles = (index) => {
     const isEven = index % 2 === 0;
     const backgroundPattern = darkMode

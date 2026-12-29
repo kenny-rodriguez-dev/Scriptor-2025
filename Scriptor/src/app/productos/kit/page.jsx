@@ -8,6 +8,7 @@ import Accordion from "@/app/components/Accordion";
 import CopyText from "@/app/components/CopyText";
 import { useTheme } from "@/app/theme-provider";
 
+// Lo que incluye el kit
 const included = [
   { title: "Guía corta", text: "Explica qué poner en cada parte del perfil, en orden." },
   { title: "Titulares", text: "Ejemplos para estudiantes, técnicos, vendedores y desarrolladores." },
@@ -33,6 +34,7 @@ const samples = [
   },
 ];
 
+// Para quién sirve
 const people = [
   { title: "Estudiantes", text: "Para mostrar tus cursos y proyectos cuando todavía no tienes experiencia." },
   { title: "Personas que buscan trabajo", text: "Para que tu perfil diga lo mismo que tu currículum." },
@@ -40,6 +42,7 @@ const people = [
   { title: "Negocios pequeños", text: "Para presentar al dueño y contar qué vende el negocio." },
 ];
 
+// Preguntas frecuentes
 const questions = [
   { question: "¿Sirve si recién abrí mi cuenta?", answer: "Sí. La guía empieza por la foto, el titular y el resumen." },
   { question: "¿Puedo cambiar los textos?", answer: "Sí, y es lo mejor. Son una base para que escribas con tus palabras." },

@@ -21,6 +21,7 @@ function MinimalArrowDown({ isOpen }) {
   );
 }
 
+// Opción que está dentro de otra, en el celular
 function MobileSubmenuLink({
   href,
   label,
@@ -94,6 +95,7 @@ function MobileMenuItem({
     }
   };
 
+  // Al tocar el nombre va a la página
   const handleTextClick = (e) => {
     e.stopPropagation();
     setActiveLink(menuKey);
@@ -188,6 +190,7 @@ export default function Header() {
   const headerBg = darkMode ? "bg-black" : "bg-white";
 
   useEffect(() => {
+    // Cambia el menú cuando se baja en la página
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
     };
@@ -196,6 +199,7 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
+    // Cierra el menú al hacer clic en otra parte
     function handleClickOutside(e) {
       if (
         headerRef.current &&
@@ -211,6 +215,7 @@ export default function Header() {
     };
   }, [mobileMenuOpen]);
 
+  // Abre las opciones al pasar el mouse
   const handleMouseEnter = (menuKey) => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
@@ -219,6 +224,7 @@ export default function Header() {
     setOpenDropdown(menuKey);
   };
 
+  // Las cierra al quitar el mouse
   const handleMouseLeave = (menuKey) => {
     timeoutRef.current = setTimeout(() => {
       if (openDropdown === menuKey) {
@@ -234,12 +240,14 @@ export default function Header() {
 
   const submenuLinkClass = `block py-2 px-3 text-left font-medium rounded-md transition-colors duration-300 hover:bg-purple-600/10 hover:text-purple-800 ${textColorClass}`;
 
+  // Clases para mostrar u ocultar las opciones
   function getSubmenuClass(menuKey) {
     const isOpen = openDropdown === menuKey;
     return `absolute left-1/2 top-[165%] transition-all duration-500 p-4 rounded-lg ${isOpen ? "pointer-events-auto" : "pointer-events-none"
       }`;
   }
 
+  // Tamaño y colores de las opciones
   function getSubmenuStyle(menuKey, minW = "220px") {
     const isOpen = openDropdown === menuKey;
     return {
@@ -284,6 +292,7 @@ export default function Header() {
     { label: "Recursos para buscar empleo", href: "/recursos/empleo" },
   ];
 
+  // Abre el menú del celular
   const handleHamburgerClick = () => {
     setSpinCount((prev) => prev + 1);
     setMobileMenuOpen((prev) => !prev);
@@ -303,6 +312,7 @@ export default function Header() {
     });
   };
 
+  // Abre una opción y cierra las demás
   const toggleMobileSubmenu = (key) => {
     setMobileSubmenusOpen((prev) => {
       const newState = {};

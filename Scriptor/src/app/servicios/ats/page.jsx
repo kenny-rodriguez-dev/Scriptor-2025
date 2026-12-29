@@ -20,6 +20,7 @@ const dottedPattern = (darkMode) =>
     ? "repeating-radial-gradient(circle, rgba(255,255,255,0.2) 0, rgba(255,255,255,0.2) 2px, transparent 2px, transparent 40px)"
     : "repeating-radial-gradient(circle, rgba(0,0,0,0.2) 0, rgba(0,0,0,0.2) 2px, transparent 2px, transparent 40px)";
 
+// Primera sección
 function HeroATSSection() {
   const { darkMode } = useTheme();
 
@@ -85,6 +86,7 @@ function HeroATSSection() {
   );
 }
 
+// Por qué usar un currículum ATS
 function WhyChooseAtsSection({ items }) {
   const { darkMode } = useTheme();
   const [openIndex, setOpenIndex] = useState(null);
@@ -177,6 +179,7 @@ function CvSliderLeft({ sliderImages }) {
     setOffsetX(0);
   };
 
+  // Arrastrar con el mouse o con el dedo
   const handleDragStart = (clientX) => {
     setIsDragging(true);
     setStartX(clientX);
@@ -289,6 +292,7 @@ function CvSliderLeft({ sliderImages }) {
   );
 }
 
+// Ejemplos de currículums
 function CvOptimizedSection({ sliderImages }) {
   const { darkMode } = useTheme();
 
@@ -379,6 +383,7 @@ function CenteredDescriptionSection({ id, title, children, whiteBg = true }) {
   );
 }
 
+// Preguntas frecuentes
 function FaqSection({ faqData }) {
   const { darkMode } = useTheme();
   const [openIndex, setOpenIndex] = useState(null);

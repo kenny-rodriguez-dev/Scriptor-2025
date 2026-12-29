@@ -8,6 +8,7 @@ export default function FloatButtons() {
   const [hideArrow, setHideArrow] = useState(false);
 
   useEffect(() => {
+    // Calcula cuánto se ha bajado en la página
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       const docHeight = document.body.scrollHeight - window.innerHeight;
@@ -22,6 +23,7 @@ export default function FloatButtons() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Arriba del todo el botón se esconde
   useEffect(() => {
     if (scrollPercent <= 0) {
       setHideArrow(true);
@@ -30,6 +32,7 @@ export default function FloatButtons() {
     }
   }, [scrollPercent]);
 
+  // Sube al inicio de la página
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -38,6 +41,7 @@ export default function FloatButtons() {
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (scrollPercent / 100) * circumference;
 
+  // Dibujo de la flecha
   function MinimalArrowUp() {
     return (
       <svg

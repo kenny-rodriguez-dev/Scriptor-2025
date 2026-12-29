@@ -16,8 +16,10 @@ const opiniones = [
   { id: 6, servicio: "Carta", texto: "Aquí va una opinión sobre la atención." },
 ];
 
+// Opciones para filtrar
 const servicios = ["Todas", "Currículum", "Carta", "LinkedIn"];
 
+// Página de opiniones
 export default function OpinionesPage() {
   const { darkMode } = useTheme();
   const [servicio, setServicio] = useState("Todas");

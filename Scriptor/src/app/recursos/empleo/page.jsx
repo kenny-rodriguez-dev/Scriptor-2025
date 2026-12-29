@@ -7,6 +7,7 @@ import DottedSection from "@/app/components/DottedSection";
 import CopyText from "@/app/components/CopyText";
 import { useTheme } from "@/app/theme-provider";
 
+// Puntos de cada lista
 const listas = {
   Currículum: {
     titulo: "Revisa tu currículum",
@@ -45,6 +46,7 @@ const listas = {
   },
 };
 
+// Textos para copiar
 const textos = {
   Currículum: [
     {

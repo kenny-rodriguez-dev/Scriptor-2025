@@ -6,6 +6,7 @@ import { useTheme } from "@/app/theme-provider";
 import Link from "next/link";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 
+// Preguntas frecuentes, separadas por pestañas
 export default function FaqPage() {
   const { darkMode } = useTheme();
   const [activeTab, setActiveTab] = useState("consultasServicio");

@@ -103,6 +103,7 @@ function TestimonialCarousel({ testimonials }) {
   }, [testimonials.length]);
 
   useEffect(() => {
+    // Mide el ancho para saber cuánto mover el carrusel
     const measureWidth = () => {
       if (containerRef.current) {
         const width = containerRef.current.offsetWidth;
@@ -130,6 +131,7 @@ function TestimonialCarousel({ testimonials }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Lo mueve solo cada cierto tiempo
   const startAutoPlay = () => {
     stopAutoPlay();
     autoPlayRef.current = setInterval(() => {
@@ -159,6 +161,7 @@ function TestimonialCarousel({ testimonials }) {
     setCurrentIndex((prev) => prev + 1);
   };
 
+  // Al llegar al final regresa al centro, sin que se note
   const handleTransitionEnd = () => {
     let newIndex = currentIndex;
     if (currentIndex < testimonials.length) {
@@ -174,6 +177,7 @@ function TestimonialCarousel({ testimonials }) {
     }
   };
 
+  // Arrastrar con el mouse
   const handleMouseDown = (e) => {
     if (e.button !== 0) return;
     setIsDragging(true);
@@ -205,6 +209,7 @@ function TestimonialCarousel({ testimonials }) {
     if (containerRef.current) containerRef.current.style.cursor = 'grab';
   };
 
+  // Arrastrar con el dedo
   const handleTouchStart = (e) => {
     setIsDragging(true);
     setStartX(e.touches[0].clientX);
@@ -225,6 +230,7 @@ function TestimonialCarousel({ testimonials }) {
     if (containerRef.current) containerRef.current.style.cursor = 'grab';
   };
 
+  // Al soltar decide si pasa a la siguiente o se queda
   const finishDrag = () => {
     if (Math.abs(offsetX) > 5) {
       const threshold = cardWidth / 4;
@@ -344,6 +350,7 @@ function ExcellentSection() {
     { id: 5, name: "Cliente de ejemplo 5", date: "Fecha de ejemplo", text: "Aquí va una opinión sobre el resultado.", avatar: "/avatar.svg" },
   ];
 
+  // Fondo de la sección
   const getSectionStyles = () => {
     const pattern = darkMode ? backgroundPatternDark : backgroundPatternLight;
     return {
@@ -380,6 +387,7 @@ function CvSliderLeft({ sliderImages }) {
   const [containerWidth, setContainerWidth] = useState(0);
 
   useEffect(() => {
+    // Mide el ancho para saber cuánto mover el slider
     const measureWidth = () => {
       if (containerRef.current) {
         setContainerWidth(containerRef.current.offsetWidth);
@@ -398,6 +406,7 @@ function CvSliderLeft({ sliderImages }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Lo mueve solo cada cierto tiempo
   const startAutoPlay = () => {
     stopAutoPlay();
     autoPlayRef.current = setInterval(() => {
@@ -424,6 +433,7 @@ function CvSliderLeft({ sliderImages }) {
     setOffsetX(0);
   };
 
+  // Arrastrar con el mouse
   const handleMouseDown = (e) => {
     setIsDragging(true);
     setStartX(e.clientX);
@@ -448,6 +458,7 @@ function CvSliderLeft({ sliderImages }) {
     startAutoPlay();
   };
 
+  // Arrastrar con el dedo
   const handleTouchStart = (e) => {
     setIsDragging(true);
     setStartX(e.touches[0].clientX);
@@ -466,6 +477,7 @@ function CvSliderLeft({ sliderImages }) {
     startAutoPlay();
   };
 
+  // Al soltar decide si pasa a la siguiente o se queda
   const finishDrag = () => {
     const threshold = containerWidth / 3;
     if (offsetX > threshold) {
@@ -822,6 +834,7 @@ function OrderSection() {
   const buttonHoverBg = "hover:bg-purple-500";
   const buttonHoverText = "hover:text-white";
 
+  // Cambia de pestaña
   const handleTabChange = (tabKey) => {
     setShowCards(false);
     setActiveTab(tabKey);
@@ -1001,6 +1014,7 @@ function OrderSection() {
       ? "grid-cols-1 md:grid-cols-3 justify-items-center"
       : "grid-cols-1 md:grid-cols-2 lg:grid-cols-4";
 
+  // Tarjetas de los planes
   const renderPricingCards = () => (
     <>
       <div className="mb-10 text-center flex flex-col items-center space-y-4">
@@ -1537,6 +1551,7 @@ export default function Home() {
   const alternateBackgroundLight = "bg-gray-100";
   const alternateBackgroundDark = "bg-gray-900";
 
+  // Alterna el fondo de las secciones
   const getSectionStyles = (index) => {
     const isEven = index % 2 === 0;
     const currentBaseBg = darkMode

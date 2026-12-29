@@ -16,6 +16,7 @@ export default function ThemeProvider({ children }) {
     }
   }, [darkMode]);
 
+  // Cambia entre claro y oscuro
   const toggleTheme = () => setDarkMode((prev) => !prev);
 
   return (
@@ -25,6 +26,7 @@ export default function ThemeProvider({ children }) {
   );
 }
 
+// Para usar el tema en otras partes
 export function useTheme() {
   return useContext(ThemeContext);
 }

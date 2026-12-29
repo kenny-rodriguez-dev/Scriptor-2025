@@ -12,6 +12,7 @@ const dottedPattern = (dark) =>
     ? "repeating-radial-gradient(circle,rgba(255,255,255,.2)0,rgba(255,255,255,.2)2px,transparent 2px,transparent 40px)"
     : "repeating-radial-gradient(circle,rgba(0,0,0,.2)0,rgba(0,0,0,.2)2px,transparent 2px,transparent 40px)";
 
+// Página de cartas de presentación
 export default function CartasPage() {
   const { darkMode } = useTheme();
 

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useTheme } from "../theme-provider";
 import { Copyright } from '@mui/icons-material';
 
+// Pie de página
 export default function Footer() {
   const { darkMode } = useTheme();
 

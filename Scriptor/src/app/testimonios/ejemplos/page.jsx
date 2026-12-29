@@ -15,6 +15,7 @@ const dottedPattern = (dark) =>
 
 const BENEFITS_TEXT = "Diseño limpio, con títulos claros y viñetas. Sirve para personas con poca o mediana experiencia.";
 
+// Preguntas que se abren y se cierran
 const Accordion = () => {
   const { darkMode } = useTheme();
   const [open, setOpen] = useState(false);
@@ -58,6 +59,7 @@ const Accordion = () => {
   );
 };
 
+// Botón que lleva a contacto
 const ActionButton = () => (
   <a
     href="/contacto"
@@ -78,6 +80,7 @@ const ResumeSlider = ({ images }) => {
   const [containerWidth, setContainerWidth] = useState(0);
 
   useEffect(() => {
+    // Mide el ancho para saber cuánto mover el slider
     const measureWidth = () => {
       if (containerRef.current) {
         setContainerWidth(containerRef.current.offsetWidth);
@@ -95,6 +98,7 @@ const ResumeSlider = ({ images }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex]);
 
+  // Lo mueve solo cada cierto tiempo
   const startAutoPlay = () => {
     stopAutoPlay();
     autoPlayRef.current = setInterval(() => {
@@ -117,6 +121,7 @@ const ResumeSlider = ({ images }) => {
     setOffsetX(0);
   };
 
+  // Arrastrar con el mouse
   const handleMouseDown = (e) => {
     if (images.length === 1) return;
     setIsDragging(true);
@@ -134,6 +139,7 @@ const ResumeSlider = ({ images }) => {
   };
   const handleMouseLeave = () => handleMouseUp();
 
+  // Arrastrar con el dedo
   const handleTouchStart = (e) => {
     if (images.length === 1) return;
     setIsDragging(true);
@@ -150,6 +156,7 @@ const ResumeSlider = ({ images }) => {
     startAutoPlay();
   };
 
+  // Al soltar decide si pasa a la siguiente o se queda
   const finishDrag = () => {
     const threshold = containerWidth / 3;
     if (offsetX > threshold) prevSlide();
@@ -284,6 +291,7 @@ const ExampleCard = ({ title, images }) => (
   </div>
 );
 
+// Página de currículums de muestra
 export default function EjemplosCurriculumPage() {
   const { darkMode } = useTheme();
 
@@ -294,6 +302,7 @@ export default function EjemplosCurriculumPage() {
     };
   }, []);
 
+  // Arma la lista de imágenes de cada grupo
   const buildArray = (start, end, images) =>
     Array.from({ length: end - start + 1 }, (_, idx) => ({
       title: `Ejemplo de currículum ${start + idx}`,

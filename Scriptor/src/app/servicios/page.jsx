@@ -9,6 +9,7 @@ import PhoneIcon from "@mui/icons-material/Phone";
 
 import { useTheme } from "@/app/theme-provider";
 
+// Todos los servicios
 export default function ServiciosPage() {
   const { darkMode } = useTheme();
 

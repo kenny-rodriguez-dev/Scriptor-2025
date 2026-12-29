@@ -7,6 +7,7 @@ import DottedSection from "@/app/components/DottedSection";
 import { useTheme } from "@/app/theme-provider";
 import { articulos, categorias } from "./articulos";
 
+// Artículos por página
 const POR_PAGINA = 6;
 
 // Quito tildes y mayúsculas para que "curriculum" encuentre "Currículum"
@@ -20,6 +21,7 @@ export default function BlogPage() {
   const [categoria, setCategoria] = useState("Todos");
   const [pagina, setPagina] = useState(1);
 
+  // Artículos que coinciden con la búsqueda y la categoría
   const encontrados = articulos.filter(
     (a) =>
       (categoria === "Todos" || a.categoria === categoria) &&

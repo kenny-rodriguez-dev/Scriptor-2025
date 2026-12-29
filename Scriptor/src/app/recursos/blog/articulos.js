@@ -179,4 +179,5 @@ export const articulos = [
   },
 ];
 
+// Categorías para filtrar
 export const categorias = ["Todos", "Currículum", "Entrevistas", "LinkedIn", "Cartas"];

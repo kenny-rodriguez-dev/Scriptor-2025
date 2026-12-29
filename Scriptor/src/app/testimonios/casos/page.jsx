@@ -33,6 +33,7 @@ const casos = [
   },
 ];
 
+// Página de casos: el texto antes y después
 export default function CasosPage() {
   const { darkMode } = useTheme();
   const caja = darkMode ? "bg-gray-800" : "bg-white shadow";

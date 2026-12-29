@@ -22,6 +22,7 @@ function dottedPattern(darkMode) {
     : "repeating-radial-gradient(circle, rgba(0,0,0,0.2) 0, rgba(0,0,0,0.2) 2px, transparent 2px, transparent 40px)";
 }
 
+// Primera sección
 function ExecutiveHeroSection() {
   const { darkMode } = useTheme();
 
@@ -110,6 +111,7 @@ function TestimonialCarousel({ testimonials }) {
   }, [testimonials.length]);
 
   useEffect(() => {
+    // Mide el ancho para saber cuánto mover el carrusel
     const measureWidth = () => {
       if (containerRef.current) {
         setCardsPerView(3);
@@ -129,6 +131,7 @@ function TestimonialCarousel({ testimonials }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Lo mueve solo cada cierto tiempo
   const startAutoPlay = () => {
     stopAutoPlay();
     autoPlayRef.current = setInterval(() => {
@@ -158,6 +161,7 @@ function TestimonialCarousel({ testimonials }) {
     setCurrentIndex((prev) => prev + 1);
   };
 
+  // Al llegar al final regresa al centro, sin que se note
   const handleTransitionEnd = () => {
     let newIndex = currentIndex;
     if (currentIndex < testimonials.length) {
@@ -169,6 +173,7 @@ function TestimonialCarousel({ testimonials }) {
     setIsTransitioning(false);
   };
 
+  // Arrastrar con el mouse
   const handleMouseDown = (e) => {
     setIsDragging(true);
     setStartX(e.clientX);
@@ -190,6 +195,7 @@ function TestimonialCarousel({ testimonials }) {
     startAutoPlay();
   };
 
+  // Arrastrar con el dedo
   const handleTouchStart = (e) => {
     setIsDragging(true);
     setStartX(e.touches[0].clientX);
@@ -206,6 +212,7 @@ function TestimonialCarousel({ testimonials }) {
     startAutoPlay();
   };
 
+  // Al soltar decide si pasa a la siguiente o se queda
   const finishDrag = () => {
     const threshold = containerWidth / 3;
     if (offsetX > threshold) {
@@ -314,6 +321,7 @@ function TestimonialCarousel({ testimonials }) {
   );
 }
 
+// Opiniones
 function ExecutiveTestimonialSection({ testimonials }) {
   const { darkMode } = useTheme();
   const backgroundPattern = dottedPattern(darkMode);
@@ -337,6 +345,7 @@ function ExecutiveTestimonialSection({ testimonials }) {
   );
 }
 
+// Razones para elegir el servicio
 function WhyChooseExecutiveSection() {
   const { darkMode } = useTheme();
 
@@ -406,6 +415,7 @@ function WhyChooseExecutiveSection() {
   );
 }
 
+// Pasos del servicio
 function HowExecutiveServicesWorkSection() {
   const { darkMode } = useTheme();
   const backgroundPattern = dottedPattern(darkMode);
@@ -701,6 +711,7 @@ function OrderSectionExecutives() {
   );
 }
 
+// Lo que incluye
 function ExecutiveFeaturesSection() {
   const { darkMode } = useTheme();
 
@@ -777,6 +788,7 @@ function ExecutiveFeaturesSection() {
   );
 }
 
+// En qué se diferencia del currículum normal
 function WhyYouNeedExecutiveSection() {
   const { darkMode } = useTheme();
 
@@ -935,6 +947,7 @@ function FaqSectionExecutives() {
   );
 }
 
+// Página para cargos directivos
 export default function EjecutivosPage() {
   const testimonials = [
     { id: 1, name: "Cliente de ejemplo 1", date: "Fecha de ejemplo", text: "Aquí va la opinión de un cliente.", avatar: "/avatar.svg" },

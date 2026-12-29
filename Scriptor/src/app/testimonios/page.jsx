@@ -4,6 +4,7 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import DottedSection from "@/app/components/DottedSection";
 
+// Páginas de esta sección
 const secciones = [
   {
     titulo: "Currículums de muestra",

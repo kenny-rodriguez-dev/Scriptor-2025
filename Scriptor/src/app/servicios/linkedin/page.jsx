@@ -12,6 +12,7 @@ const dottedPattern = (darkMode) =>
     ? "repeating-radial-gradient(circle, rgba(255,255,255,0.2) 0, rgba(255,255,255,0.2) 2px, transparent 2px, transparent 40px)"
     : "repeating-radial-gradient(circle, rgba(0,0,0,0.2) 0, rgba(0,0,0,0.2) 2px, transparent 2px, transparent 40px)";
 
+// Primera sección
 function HeroLinkedInSection() {
   const { darkMode } = useTheme();
 
@@ -72,6 +73,7 @@ function HeroLinkedInSection() {
   );
 }
 
+// Descripción del servicio
 function DescriptionLinkedInSection() {
   const { darkMode } = useTheme();
 
@@ -104,6 +106,7 @@ function DescriptionLinkedInSection() {
   );
 }
 
+// Lo que se mejora del perfil
 function ServiceWritingSection({ data, activeIndex, toggle }) {
   const { darkMode } = useTheme();
 
@@ -206,6 +209,7 @@ function SimpleSection({ children, bgDark }) {
   );
 }
 
+// Preguntas frecuentes
 function FAQSection({ data, active, toggle }) {
   const { darkMode } = useTheme();
 

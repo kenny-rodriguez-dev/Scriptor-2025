@@ -7,6 +7,7 @@ export default function CopyText({ title, text }) {
   const { darkMode } = useTheme();
   const [message, setMessage] = useState("Copiar");
 
+  // Copia el texto y avisa que ya se copió
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
